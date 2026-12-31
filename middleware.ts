@@ -4,7 +4,7 @@ const isProtectedRoute = createRouteMatcher([
   "/dashboard(.*)",
   "/cohorts(.*)",
   "/settings(.*)",
-  "/api/((?!webhooks|cron).*)",
+  "/api/((?!webhooks|cron|try(?:/|$)).*)",
 ]);
 
 export default clerkMiddleware(async (auth, req) => {
