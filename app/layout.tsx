@@ -1,34 +1,40 @@
 import type { Metadata } from "next";
 import Script from "next/script";
-import { Plus_Jakarta_Sans, Inter, DM_Serif_Display, Instrument_Serif } from "next/font/google";
+import localFont from "next/font/local";
 import { ClerkProvider } from "@clerk/nextjs";
 import { Toaster } from "@/components/ui/sonner";
 import { PendoInitializer } from "@/components/PendoInitializer";
 import "./globals.css";
 
-const plusJakartaSans = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  weight: ["400", "600", "700", "800"],
+// Self-hosted (latin subset, woff2) so builds never depend on fetching Google Fonts.
+const plusJakartaSans = localFont({
+  src: "./fonts/PlusJakartaSans-var.woff2",
+  weight: "200 800",
+  display: "swap",
   variable: "--font-plus-jakarta-sans",
 });
 
-const inter = Inter({
-  subsets: ["latin"],
-  weight: ["400", "500"],
+const inter = localFont({
+  src: "./fonts/Inter-var.woff2",
+  weight: "100 900",
+  display: "swap",
   variable: "--font-inter",
 });
 
-const dmSerifDisplay = DM_Serif_Display({
-  subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
+const dmSerifDisplay = localFont({
+  src: [
+    { path: "./fonts/DMSerifDisplay-Regular.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/DMSerifDisplay-Italic.woff2", weight: "400", style: "italic" },
+  ],
+  display: "swap",
   variable: "--font-display",
 });
 
-const instrumentSerif = Instrument_Serif({
-  subsets: ["latin"],
+const instrumentSerif = localFont({
+  src: "./fonts/InstrumentSerif-Italic.woff2",
   weight: "400",
   style: "italic",
+  display: "swap",
   variable: "--font-accent",
 });
 
